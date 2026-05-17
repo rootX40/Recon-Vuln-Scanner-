@@ -1,0 +1,254 @@
+/* =============================================
+   Recon-Vuln Scanner — style.css
+   ============================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #010409;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+#app {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ---- Terminal shell ---- */
+.terminal {
+  background: #0d1117;
+  border-radius: 10px;
+  border: 0.5px solid #30363d;
+  overflow: hidden;
+}
+
+/* ---- Top bar ---- */
+.tbar {
+  background: #161b22;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0.5px solid #30363d;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dr { background: #ff5f57; }
+.dy { background: #febc2e; }
+.dg { background: #28c840; }
+
+.ttitle {
+  color: #8b949e;
+  font-size: 11px;
+  flex: 1;
+}
+
+.spill {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-left: auto;
+}
+.s-idle  { background: rgba(139,148,158,.12); color: #8b949e; }
+.s-run   { background: rgba(210,153,34,.14);  color: #d29922; }
+.s-done  { background: rgba(63,185,80,.12);   color: #3fb950; }
+
+/* ---- Output area ---- */
+.tbody {
+  padding: 14px 16px;
+  min-height: 300px;
+  max-height: 520px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.75;
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+/* ---- Input row ---- */
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #0d1117;
+  border-top: 0.5px solid #30363d;
+}
+
+.ps {
+  color: #3fb950;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#ti {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e6edf3;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  flex: 1;
+  caret-color: #3fb950;
+}
+
+/* ---- Module toggle buttons ---- */
+.mods {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #0d1117;
+  border-top: 0.5px solid #30363d;
+  align-items: center;
+}
+
+.mod-label {
+  font-size: 10px;
+  color: #8b949e;
+}
+
+.vuln-label {
+  color: #f85149;
+  margin-left: 6px;
+}
+
+.mb {
+  background: transparent;
+  border: 0.5px solid #30363d;
+  color: #8b949e;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.mb:hover         { border-color: #58a6ff; color: #58a6ff; }
+.mb.on            { border-color: #3fb950; color: #3fb950; }
+.mb.vuln-on       { border-color: #f85149; color: #f85149; }
+
+.rb {
+  background: #b91c1c;
+  border: none;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  padding: 6px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: auto;
+  font-weight: 600;
+  transition: background .15s;
+}
+.rb:hover    { background: #dc2626; }
+.rb:disabled { background: #21262d; color: #484f58; cursor: not-allowed; }
+
+/* ---- Export row ---- */
+.exprow {
+  padding: 9px 16px;
+  border-top: 0.5px solid #30363d;
+  background: #161b22;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.exp-label {
+  font-size: 10px;
+  color: #8b949e;
+}
+
+.exb {
+  background: transparent;
+  border: 0.5px solid #30363d;
+  color: #8b949e;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.exb:hover { border-color: #58a6ff; color: #58a6ff; }
+
+/* ---- Log line colors ---- */
+.lok   { color: #3fb950; }
+.lerr  { color: #f85149; }
+.lwarn { color: #d29922; }
+.linfo { color: #58a6ff; }
+.ldata { color: #e6edf3; }
+.lhead { color: #bc8cff; font-weight: 600; }
+.lgray { color: #8b949e; }
+.lcrit { color: #ff6b6b; font-weight: 600; }
+
+/* ---- Summary grid ---- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.sc {
+  background: #161b22;
+  border: 0.5px solid #30363d;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.snum {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.slbl {
+  font-size: 9px;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ---- Vulnerability finding cards ---- */
+.vsec {
+  border: 0.5px solid #30363d;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.vsec-crit { border-color: #f85149; background: rgba(248,81,73,.05); }
+.vsec-high { border-color: #d29922; background: rgba(210,153,34,.05); }
+.vsec-med  { border-color: #58a6ff; background: rgba(88,166,255,.05); }
+.vsec-low  { border-color: #3fb950; background: rgba(63,185,80,.05);  }
+
+.vtag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 3px;
+  margin-right: 6px;
+  text-transform: uppercase;
+}
+.tc { background: rgba(248,81,73,.18);  color: #f85149; }
+.th { background: rgba(210,153,34,.18); color: #d29922; }
+.tm { background: rgba(88,166,255,.18); color: #58a6ff; }
+.tl { background: rgba(63,185,80,.18);  color: #3fb950; }

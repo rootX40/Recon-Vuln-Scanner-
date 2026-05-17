@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recon-Vuln Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="terminal">
+
+      <!-- Top bar -->
+      <div class="tbar">
+        <div class="dot dr"></div>
+        <div class="dot dy"></div>
+        <div class="dot dg"></div>
+        <span class="ttitle">recon-vuln v3.0 — attack surface & vulnerability scanner</span>
+        <span id="sp" class="spill s-idle">idle</span>
+      </div>
+
+      <!-- Output area -->
+      <div class="tbody" id="out">
+        <div class="lgray">┌─────────────────────────────────────────────────────────────────┐</div>
+        <div class="lgray">│  <span class="lhead">RECON-VULN</span>  ·  recon + attack surface + vulnerability mapper   │</div>
+        <div class="lgray">└─────────────────────────────────────────────────────────────────┘</div>
+        <div class="lgray" style="margin-top:8px">Enter target domain. Select modules. Hit <span class="lok">▶ Scan</span>.</div>
+        <div class="lwarn" style="margin-top:3px">⚠  Authorized targets only. Unauthorized scanning is illegal.</div>
+      </div>
+
+      <!-- Input -->
+      <div class="prow">
+        <span class="ps">vuln@recon:~$</span>
+        <input id="ti" type="text" placeholder="target.com" autocomplete="off" spellcheck="false"/>
+      </div>
+
+      <!-- Module toggles -->
+      <div class="mods" id="mods">
+        <span class="mod-label">Recon:</span>
+        <button class="mb on" data-m="dns">DNS</button>
+        <button class="mb on" data-m="sub">Subdomains</button>
+        <button class="mb on" data-m="whois">WHOIS</button>
+        <button class="mb on" data-m="ports">Ports</button>
+        <button class="mb on" data-m="ssl">SSL/TLS</button>
+        <button class="mb on" data-m="headers">Headers</button>
+        <button class="mb on" data-m="tech">Tech</button>
+        <span class="mod-label vuln-label">Vuln:</span>
+        <button class="mb vuln-on" data-m="cve">CVE map</button>
+        <button class="mb vuln-on" data-m="sqli">SQLi</button>
+        <button class="mb vuln-on" data-m="xss">XSS</button>
+        <button class="mb vuln-on" data-m="ssrf">SSRF</button>
+        <button class="mb vuln-on" data-m="lfi">LFI/RFI</button>
+        <button class="mb vuln-on" data-m="auth">Auth flaws</button>
+        <button class="mb vuln-on" data-m="misconf">Misconfig</button>
+        <button class="rb" id="rb">▶ Scan</button>
+      </div>
+
+      <!-- Export row -->
+      <div class="exprow" id="exprow" style="display:none">
+        <span class="exp-label">Export:</span>
+        <button class="exb" id="etxt">TXT</button>
+        <button class="exb" id="ejson">JSON</button>
+        <button class="exb" id="emd">Markdown</button>
+        <button class="exb" id="ehtml">HTML Report</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="scanner.js"></script>
+</body>
+</html>
